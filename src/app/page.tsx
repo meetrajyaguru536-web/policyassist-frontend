@@ -1,65 +1,77 @@
-import Image from "next/image";
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import UploadSection from "@/components/UploadSection";
+import DemoSection from "@/components/DemoSection";
+import FeaturesGrid from "@/components/FeaturesGrid";
+import Footer from "@/components/Footer";
+import CanvasSequence from "@/components/CanvasSequence";
 
-export default function Home() {
+export default function LandingPage() {
+  const storySequence = [
+    { range: [1, 20] as [number, number], text: "Tired of reading 100-page policy documents?" },
+    { range: [21, 40] as [number, number], text: "What if you could just ask questions?" },
+    { range: [41, 60] as [number, number], text: "Meet PolicyAssist - your AI document assistant" },
+  ];
+
+  const explosionSequence = [
+    { range: [1, 60] as [number, number], text: "We break down complex documents into simple answers" },
+  ];
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className="min-h-screen">
+      <Navbar />
+      <Hero />
+
+      {/* Demo Video Section */}
+      <div id="demo">
+        <DemoSection />
+      </div>
+
+      <UploadSection />
+
+      {/* Story Animation Section */}
+      <div id="about">
+        <CanvasSequence
+          basePath="/images/story/"
+          frameCount={60}
+          containerHeight="300vh"
+          textSequence={storySequence}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+      </div>
+
+      {/* Explosion Animation Section */}
+      <CanvasSequence
+        basePath="/images/explosion/"
+        frameCount={60}
+        containerHeight="200vh"
+        textSequence={explosionSequence}
+      />
+
+      <FeaturesGrid />
+
+      {/* How it works (briefly integrated into features/flow) */}
+      <section className="py-24 px-6 bg-white">
+        <div className="max-w-7xl mx-auto text-center">
+          <h2 className="text-4xl font-bold mb-12">How It Works</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            {[
+              { step: "1", title: "Upload", desc: "Drag and drop your policy documents (PDF, TXT)" },
+              { step: "2", title: "Ask", desc: "Type any question about your document in natural language" },
+              { step: "3", title: "Solve", desc: "Get instant answers with direct sources cited" },
+            ].map((item, idx) => (
+              <div key={idx} className="relative p-8 rounded-3xl bg-slate-50 border border-slate-100 animate-float" style={{ animationDelay: `${idx * 0.5}s` }}>
+                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 bg-primary-blue text-white rounded-full flex items-center justify-center font-bold text-xl shadow-lg">
+                  {item.step}
+                </div>
+                <h3 className="text-xl font-bold mt-4 mb-2">{item.title}</h3>
+                <p className="text-slate-500">{item.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+
+      <Footer />
+    </main>
   );
 }
